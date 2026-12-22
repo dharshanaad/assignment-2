@@ -1,0 +1,62 @@
+1. Contact Book Using Dictionary
+Aim: To add, search, update, and delete contacts using a Python dictionary.
+contacts = {}def add_contact():    name = input("Enter name: ")    phone = input("Enter phone number: ")    contacts[name] = phone    print("Contact added successfully!")def search_contact():    name = input("Enter name to search: ")    if name in contacts:        print("Phone number:", contacts[name])    else:        print("Contact not found!")def update_contact():    name = input("Enter name to update: ")    if name in contacts:        phone = input("Enter new phone number: ")        contacts[name] = phone        print("Contact updated successfully!")    else:        print("Contact not found!")def delete_contact():    name = input("Enter name to delete: ")    if name in contacts:        del contacts[name]        print("Contact deleted successfully!")    else:        print("Contact not found!")while True:    print("\n--- CONTACT BOOK ---")    print("1. Add Contact")
+
+
+Output example:
+--- CONTACT BOOK ---
+1. Add Contact
+2. Search Contact
+3. Update Contact
+4. Delete Contact
+5. Display All Contacts
+6. Exit
+Enter your choice: 1
+Enter name: Arun
+Enter phone number: 9876543210
+Contact added successfully!
+
+
+Note: Contacts are stored in memory and will disappear when the program exits.
+2. Word Counter from Text File
+Aim: To count the number of words, lines, and characters in a text file.
+filename = input("Enter file name: ")try:    with open(filename, "r") as file:        text = file.read()    words = len(text.split())    lines = len(text.splitlines())    characters = len(text)    print("Number of words:", words)    print("Number of lines:", lines)    print("Number of characters:", characters)except FileNotFoundError:    print("File not found!")
+
+
+Sample text file (sample.txt):
+Hello Python
+Welcome to programming
+
+
+Output:
+Enter file name: sample.txt
+Number of words: 5
+Number of lines: 2
+Number of characters: 36
+
+
+Make sure you create sample.txt in the same folder as your Python program. The character count includes spaces and newline characters.
+3. JSON File Reader
+Aim: To read JSON data from a file and print it in a formatted manner.
+
+First, create a file named student.json and enter this data:
+{
+    "name": "Arun",
+    "roll_number": 101,
+    "marks": 85,
+    "department": "CSE"
+}
+
+
+Now write the Python program:
+import jsonfilename = "student.json"try:    with open(filename, "r") as file:        data = json.load(file)    print("Student Details:")    print(json.dumps(data, indent=4))except FileNotFoundError:    print("JSON file not found!")except json.JSONDecodeError:    print("Invalid JSON format!")
+
+
+Output:
+Student Details:
+{
+    "name": "Arun",
+    "roll_number": 101,
+    "marks": 85,
+    "department": "CSE"
+}
