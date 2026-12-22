@@ -1,0 +1,25 @@
+Mini Project — Student Management System
+Aim: To create a student management system that stores student details in a CSV file and supports adding, deleting, searching, and permanently saving student records.
+
+This program uses Python's built-in csv module, so no installation is required.
+import csvimport osfilename = "students.csv"def create_file():    if not os.path.exists(filename):        with open(filename, "w", newline="") as file:            writer = csv.writer(file)            writer.writerow(["Roll Number", "Name", "Marks"])def add_student():    roll = input("Enter roll number: ")    if search_student(roll, show=False):        print("Roll number already exists!")        return    name = input("Enter student name: ")    marks = input("Enter marks: ")    with open(filename, "a", newline="") as file:        writer = csv.writer(file)        writer.writerow([roll, name, marks])    print("Student added successfully!")def search_student(roll, show=True):    with open(filename, "r", newline="") as file:        reader = csv.DictReader(file)        for student in reader:            if student["Roll Number"] == roll:                if show:                    print("\nStudent Found")
+
+
+Sample output
+--- STUDENT MANAGEMENT SYSTEM ---
+1. Add Student
+2. Search Student
+3. Delete Student
+4. Display All Students
+5. Exit
+Enter your choice: 1
+
+Enter roll number: 101
+Enter student name: Arun
+Enter marks: 85
+Student added successfully!
+
+
+The program automatically creates a file named students.csv. Its contents will look like this:
+Roll Number,Name,Marks
+101,Arun,85
